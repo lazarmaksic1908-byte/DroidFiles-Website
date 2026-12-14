@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f20">
+<meta name="description" content="Meet DroidFiles, a modern Android file manager focused on simplicity and organization.">
+<title>DroidFiles — Your files. Your control.</title>
+<style>
+:root{color-scheme:dark;--bg:#080f20;--panel:#101b30;--muted:#9cabc4;--blue:#2685ff;--line:#ffffff14}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:#f3f6ff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.5px}
+.logo-icon{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#38a2ff,#0752c7);display:grid;place-items:center;box-shadow:0 7px 24px #1675ff40}
+.logo-icon svg{width:23px}
+.nav-links{display:flex;gap:30px;color:#aab8d0;font-size:14px}
+.nav-links a:hover{color:#65b4ff}
+.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:11px;font-size:14px;font-weight:750}
+.nav-cta,.button.primary{background:var(--blue);color:white;box-shadow:0 7px 25px #1678f936}
+.button.secondary{border:1px solid #30415e;color:#d4e0f3}
+.hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px;padding:75px 0}
+.tag{display:inline-flex;align-items:center;gap:9px;background:#122748;border:1px solid #204a7e;color:#79bdff;padding:8px 13px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.1px;margin-bottom:24px}
+.dot{width:7px;height:7px;border-radius:50%;background:#38a2ff}
+h1{font-size:clamp(43px,6vw,68px);line-height:1.06;letter-spacing:-3px}
+h1 span{background:linear-gradient(90deg,#76c3ff,#2681ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{color:var(--muted);line-height:1.85;margin:23px 0 30px;max-width:465px;font-size:16px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.preview{position:relative;display:grid;place-items:center}
+.glow{position:absolute;width:350px;height:350px;background:#1267ed;filter:blur(120px);opacity:.25}
+.device{position:relative;width:min(340px,100%);background:#101b30;border:1px solid #30415c;border-radius:27px;padding:20px;box-shadow:0 30px 90px #0009;transform:rotate(1.5deg)}
+.device-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
+.device-title{font-weight:800;font-size:19px}.device-sub{font-size:11px;color:#8294b2;margin-top:4px}
+.avatar{background:#173b68;color:#63b4ff;padding:10px 12px;border-radius:12px}
+.storage{background:linear-gradient(110deg,#123d72,#142b4b);border:1px solid #28558b;border-radius:15px;padding:17px;margin-bottom:22px}
+.storage-label{font-size:12px;color:#a9c5e9}.storage-number{font-size:24px;font-weight:800;margin:8px 0}
+.progress{height:6px;background:#29405d;border-radius:10px;overflow:hidden}.progress div{height:100%;width:62%;background:#40a5ff;border-radius:10px}
+.storage-small{font-size:10px;color:#91a8c7;margin-top:9px}
+.files-heading{font-size:13px;font-weight:800;margin-bottom:10px}
+.file{display:flex;align-items:center;gap:12px;padding:11px 7px;border-bottom:1px solid #ffffff0c}
+.file-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+.blue{background:#143c69;color:#55adff}.purple{background:#352b62;color:#b8a1ff}.green{background:#174b43;color:#5bd9b0}.orange{background:#533b25;color:#ffc16d}
+.file-name{font-size:12px;font-weight:700}.file-info{font-size:10px;color:#8093af;margin-top:4px}.file-size{margin-left:auto;color:#8496b1;font-size:10px}
+.features{padding:85px 0}.section-head{text-align:center;margin-bottom:42px}
+.eyebrow{color:#58aaff;font-size:11px;font-weight:850;letter-spacing:2px}
+h2{font-size:clamp(29px,4vw,38px);letter-spacing:-1px;margin:12px 0}
+.section-head p,.feature p,.about p{color:#91a1ba;font-size:14px;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:27px;transition:transform .2s,border-color .2s}
+.feature:hover{transform:translateY(-5px);border-color:#287bdc}
+.feature-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#15345c;color:#65b4ff;font-size:22px;margin-bottom:20px}
+.feature h3{font-size:17px;margin-bottom:9px}
+.about{margin:25px 0 75px;padding:42px;background:linear-gradient(120deg,#102747,#101a2d);border:1px solid var(--line);border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.about p{max-width:650px}
+.download{text-align:center;padding:25px 0 85px}.download p{color:#91a1ba;font-size:14px;margin:12px 0 23px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#8291aa;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:750px){.nav-links{display:none}.hero{grid-template-columns:1fr;padding:60px 0;gap:52px}.hero-copy{margin:20px auto 25px}.hero-content{text-align:center}.actions{justify-content:center}.feature-grid{grid-template-columns:1fr}.features{padding:65px 0}.about{padding:28px;display:block}.about .button{margin-top:20px}h1{font-size:47px}}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+<a href="#home" class="logo"><span class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>DroidFiles</a>
+<div class="nav-links"><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a></div>
+<a href="#download" class="nav-cta">Get the app</a>
+</nav>
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag"><span class="dot"></span> ANDROID FILE MANAGER</div>
+<h1>Your files.<br><span>Your control.</span></h1>
+<p class="hero-copy">A cleaner way to explore and organize your files. Meet DroidFiles — a modern file management experience designed for Android.</p>
+<div class="actions"><a href="#features" class="button primary">Discover DroidFiles <span aria-hidden="true">→</span></a><a href="#about" class="button secondary">About the project</a></div>
+</div>
+<div class="preview" aria-label="Illustrative preview of the DroidFiles interface">
+<div class="glow"></div><div class="device">
+<div class="device-top"><div><div class="device-title">My Files</div><div class="device-sub">Your storage at a glance</div></div><div class="avatar">▤</div></div>
+<div class="storage"><div class="storage-label">Internal storage</div><div class="storage-number">62% used</div><div class="progress"><div></div></div><div class="storage-small">Illustrative storage overview</div></div>
+<div class="files-heading">Recent folders</div>
+<div class="file"><div class="file-icon blue">▣</div><div><div class="file-name">Documents</div><div class="file-info">Your documents</div></div><div class="file-size">Folder</div></div>
+<div class="file"><div class="file-icon purple">▧</div><div><div class="file-name">Pictures</div><div class="file-info">Your images</div></div><div class="file-size">Folder</div></div>
+<div class="file"><div class="file-icon green">♫</div><div><div class="file-name">Music</div><div class="file-info">Your audio</div></div><div class="file-size">Folder</div></div>
+<div class="file"><div class="file-icon orange">▤</div><div><div class="file-name">Downloads</div><div class="file-info">Downloaded files</div></div><div class="file-size">Folder</div></div>
+</div></div>
+</section>
+<section class="features" id="features">
+<div class="section-head"><div class="eyebrow">WHY DROFILES</div><h2>Everything in its place.</h2><p>A simple and organized way to manage your Android files.</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="feature-icon">▣</div><h3>File management</h3><p>Explore your files and folders in one organized place.</p></article>
+<article class="feature"><div class="feature-icon">⌕</div><h3>Easy navigation</h3><p>Find your way through your device with a clean interface.</p></article>
+<article class="feature"><div class="feature-icon">◈</div><h3>Modern design</h3><p>A dark interface with blue accents and a comfortable layout.</p></article>
+</div>
+</section>
+<section class="about" id="about"><div><div class="eyebrow">ABOUT THE PROJECT</div><h2>Meet DroidFiles.</h2><p>DroidFiles is an Android file manager project focused on simplicity, organization and a modern user experience. Everything starts with a better way to manage your files.</p></div><a href="#home" class="button secondary">Back to top ↑</a></section>
+<section class="download" id="download"><div class="eyebrow">GET STARTED</div><h2>Ready for DroidFiles?</h2><p>The official download will be available here when the app is ready.</p><span class="button secondary">Download coming soon</span></section>
+</main>
+<footer><div class="footer-inner"><span>© 2026 DroidFiles. All rights reserved.</span><span>Made for Android.</span></div></footer>
+</div>
+</body>
+</html>
